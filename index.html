@@ -1,45 +1,486 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Car Care</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body{font-family:Arial;background:#f4f4f4;margin:0}
-header{background:#0f172a;color:white;padding:20px;text-align:center}
-.card{background:white;margin:15px;padding:15px;border-radius:10px}
-button{padding:10px;background:green;color:white;border:none;border-radius:5px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Care | Premium Washing & Service Center</title>
+  <meta name="description" content="Car Care - Premium car washing, foam wash and normal service in Kuju, Ramgarh, Jharkhand." />
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg2:#0e1c33;
+      --card:#ffffff;
+      --text:#0f1b2e;
+      --muted:#66748b;
+      --white:#eef5ff;
+      --brand:#18d0c3;
+      --brand2:#4ab8ff;
+      --darkcard:rgba(255,255,255,.08);
+      --line:rgba(255,255,255,.12);
+      --shadow:0 20px 60px rgba(0,0,0,.18);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg) 0%, var(--bg2) 34%, #eef4fb 34%, #eef4fb 100%);
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1180px,calc(100% - 32px));margin:0 auto}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:blur(12px);
+      background:rgba(7,17,31,.7);
+      border-bottom:1px solid rgba(255,255,255,.08)
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff}
+    .logo{
+      width:52px;height:52px;border-radius:18px;
+      background:linear-gradient(135deg,var(--brand),var(--brand2));
+      display:grid;place-items:center;box-shadow:0 16px 28px rgba(24,208,195,.28)
+    }
+    .logo svg{width:32px;height:32px}
+    .brand-text h2{margin:0;font-size:20px;letter-spacing:.3px}
+    .brand-text p{margin:2px 0 0;color:#c8d5e8;font-size:12px}
+    .nav-links{display:flex;gap:22px;flex-wrap:wrap;color:#d9e6f8;font-size:14px}
+    .nav-links a:hover{color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:16px;font-weight:700;transition:.25s ease;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#04131d;box-shadow:0 16px 30px rgba(24,208,195,.25)}
+    .btn-primary:hover,.btn-dark:hover{transform:translateY(-2px)}
+    .btn-dark{background:#0f1b2e;color:#fff}
+    .btn-light{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.14)}
+
+    .hero{padding:72px 0 92px;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:999px;filter:blur(60px);opacity:.35;pointer-events:none}
+    .hero:before{width:280px;height:280px;background:var(--brand);top:30px;left:-100px}
+    .hero:after{width:340px;height:340px;background:var(--brand2);right:-120px;top:70px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;position:relative;z-index:1}
+    .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);color:#eaf8ff;font-size:13px}
+    h1{margin:18px 0 0;color:#fff;font-size:clamp(38px,6vw,70px);line-height:1.03;letter-spacing:-1.6px}
+    .lead{margin:18px 0 0;color:#c7d4e6;font-size:18px;line-height:1.8;max-width:680px}
+    .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+    .stat{padding:18px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#fff}
+    .stat strong{display:block;font-size:24px;margin-bottom:6px}
+    .stat span{color:#c8d4e6;font-size:13px}
+
+    .hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:24px;box-shadow:var(--shadow);color:#fff}
+    .hero-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .hero-card-top h3{margin:0;font-size:20px}
+    .hero-card-top p{margin:4px 0 0;color:#c8d4e6;font-size:13px}
+    .car-visual{height:240px;border-radius:24px;background:linear-gradient(160deg,#13294b,#0d5e87 60%, #18d0c3 120%);position:relative;overflow:hidden}
+    .car-visual:before{content:"";position:absolute;inset:18px;border-radius:22px;border:1px solid rgba(255,255,255,.18)}
+    .car-visual svg{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:84%;height:auto;opacity:.95}
+    .glass{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .glass-card{padding:16px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+    .glass-card strong{display:block;font-size:22px}
+    .glass-card span{font-size:13px;color:#d7e4f4}
+
+    section{position:relative;z-index:1}
+    .section-head{text-align:center;margin-bottom:26px}
+    .section-head .mini{color:#1ea5b4;letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:700}
+    .section-head h2{margin:10px 0 0;font-size:38px;color:#10203a}
+    .section-head p{max-width:700px;margin:12px auto 0;color:#67758c;line-height:1.75}
+
+    .services{padding:26px 0 14px}
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .price-card{background:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .price-card:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+    .price-card h3{margin:0 0 10px;font-size:24px;color:#10203a}
+    .price{font-size:34px;font-weight:800;color:#0b182a}
+    .price small{font-size:14px;color:#6a7890;font-weight:600}
+    .price-card p{color:#647289;line-height:1.7;margin:12px 0 18px}
+    .list{padding:0;margin:0;list-style:none}
+    .list li{padding:9px 0;color:#415069;border-top:1px solid #eef2f7;font-size:14px}
+
+    .why{padding:70px 0 16px}
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .why-card{background:#fff;padding:24px;border-radius:24px;box-shadow:var(--shadow)}
+    .icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#06202b;font-size:22px;font-weight:800;margin-bottom:14px}
+    .why-card h3{margin:0 0 8px;font-size:20px}
+    .why-card p{margin:0;color:#68778f;line-height:1.7;font-size:14px}
+
+    .booking{padding:70px 0 16px}
+    .booking-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:24px}
+    .info-panel{background:linear-gradient(160deg,#0f1b2e,#152743);color:#fff;border-radius:30px;padding:30px;box-shadow:var(--shadow)}
+    .info-panel h3{margin:0 0 12px;font-size:30px}
+    .info-panel p{color:#d2dff1;line-height:1.8}
+    .contact-box{display:grid;gap:14px;margin-top:24px}
+    .contact-item{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1)}
+    .contact-item strong{display:block;font-size:14px;color:#9fb6d7;margin-bottom:6px}
+    .contact-item span{font-size:17px}
+
+    .form-card{background:#fff;padding:26px;border-radius:30px;box-shadow:var(--shadow)}
+    .form-card h3{margin:0 0 16px;font-size:28px;color:#10203a}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .field{display:flex;flex-direction:column;gap:8px}
+    .field label{font-size:14px;font-weight:700;color:#20304a}
+    .field input,.field select,.field textarea{
+      width:100%;padding:14px 14px;border:1px solid #d9e3ef;border-radius:16px;font-size:15px;outline:none;background:#f9fbfd
+    }
+    .field textarea{min-height:120px;resize:vertical}
+    .full{grid-column:1 / -1}
+    .submit{margin-top:16px;width:100%}
+
+    .map-sec{padding:70px 0 16px}
+    .map-wrap{background:#fff;padding:20px;border-radius:30px;box-shadow:var(--shadow)}
+    iframe{width:100%;height:360px;border:0;border-radius:24px}
+
+    .gallery{padding:70px 0 16px}
+    .gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}
+    .gallery-card{border-radius:28px;overflow:hidden;min-height:220px;position:relative;box-shadow:var(--shadow);background:linear-gradient(145deg,#10213a,#1f4c70)}
+    .gallery-card.small{min-height:220px}
+    .gallery-card .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.42));padding:24px;display:flex;align-items:flex-end;color:#fff}
+    .gallery-card h3{margin:0;font-size:26px}
+    .gallery-card p{margin:8px 0 0;color:#d8e4f0;max-width:440px;line-height:1.6}
+    .gallery-svg{position:absolute;inset:0;width:100%;height:100%}
+
+    .footer{padding:46px 0 50px;margin-top:60px;background:#0e1b2f;color:#d6e4f7}
+    .footer-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;gap:24px}
+    .footer h4{margin:0 0 12px;color:#fff;font-size:18px}
+    .footer p,.footer li{color:#b8c7db;line-height:1.8;font-size:14px}
+    .footer ul{padding:0;margin:0;list-style:none}
+    .credit{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#a9bad0}
+
+    @media (max-width: 1024px){
+      .hero-grid,.booking-wrap,.footer-grid,.gallery-grid{grid-template-columns:1fr}
+      .price-grid{grid-template-columns:repeat(2,1fr)}
+      .why-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 720px){
+      .nav{flex-direction:column;align-items:flex-start}
+      .nav-links{gap:14px}
+      .hero{padding-top:44px}
+      .hero-stats,.price-grid,.why-grid,.grid{grid-template-columns:1fr}
+      .section-head h2{font-size:30px}
+      h1{font-size:40px}
+      .lead{font-size:16px}
+      .glass{grid-template-columns:1fr}
+      iframe{height:280px}
+    }
+  </style>
 </head>
 <body>
+  <div class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-label="Car Care logo">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 38L18 28C19.2 24.8 22.2 22.7 25.7 22.7H38.3C41.8 22.7 44.8 24.8 46 28L50 38" stroke="#06202B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 40.5C10 37.5 12.5 35 15.5 35H48.5C51.5 35 54 37.5 54 40.5V43C54 45.8 51.8 48 49 48H15C12.2 48 10 45.8 10 43V40.5Z" fill="#06202B"/>
+            <circle cx="18.5" cy="47.5" r="5.5" fill="#06202B"/>
+            <circle cx="45.5" cy="47.5" r="5.5" fill="#06202B"/>
+            <path d="M23 28H41" stroke="#06202B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17 39H21" stroke="#7EFFF1" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M43 39H47" stroke="#7EFFF1" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h2>Car Care</h2>
+          <p>Premium Washing & Service Center</p>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Price List</a>
+        <a href="#booking">Booking</a>
+        <a href="#location">Location</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
 
-<header>
-<h1>Car Care</h1>
-<p>Washing & Service Center</p>
-<p>Naya More Road, NH-33 Bypass Road, Kuju, Ramgarh</p>
-</header>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Premium look • Affordable rates • Trusted local service</div>
+        <h1>Make your car shine like new with <span style="background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Car Care</span></h1>
+        <p class="lead">Professional car washing, foam wash and normal service at customer-friendly rates in Naya More Road, NH-33 Bypass Road, near Shriram Factory, Kuju, Ramgarh, Jharkhand.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#pricing">View Price List</a>
+          <a class="btn btn-light" href="https://wa.me/918581061197">WhatsApp Booking</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>₹199</strong><span>Basic wash starts from</span></div>
+          <div class="stat"><strong>9:00 AM</strong><span>Opening time every day</span></div>
+          <div class="stat"><strong>6:30 PM</strong><span>Closing time</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <div>
+            <h3>Premium Car Care</h3>
+            <p>Stylish service • Clear pricing • Fast support</p>
+          </div>
+          <div style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-weight:700">Open</div>
+        </div>
+        <div class="car-visual">
+          <svg viewBox="0 0 800 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M174 254L221 172C235 149 260 134 289 134H482C515 134 546 152 560 182L596 254" stroke="white" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M112 266C112 236 136 212 166 212H620C650 212 674 236 674 266V290C674 320 650 344 620 344H166C136 344 112 320 112 290V266Z" fill="white" fill-opacity="0.12" stroke="white" stroke-width="14"/>
+            <circle cx="223" cy="344" r="54" fill="white"/>
+            <circle cx="558" cy="344" r="54" fill="white"/>
+            <circle cx="223" cy="344" r="26" fill="#0D2B3C"/>
+            <circle cx="558" cy="344" r="26" fill="#0D2B3C"/>
+            <path d="M301 164H472" stroke="white" stroke-width="16" stroke-linecap="round"/>
+            <path d="M183 254H245" stroke="#86FFF1" stroke-width="12" stroke-linecap="round"/>
+            <path d="M539 254H601" stroke="#86FFF1" stroke-width="12" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="glass">
+          <div class="glass-card"><strong>Foam Wash</strong><span>Premium outer shine with clean finish</span></div>
+          <div class="glass-card"><strong>Normal Service</strong><span>Affordable essential inspection package</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="card">
-<h2>Price List</h2>
-<p>Hatchback Wash - ₹199</p>
-<p>Sedan Wash - ₹249</p>
-<p>SUV Wash - ₹299</p>
-<p>Foam Wash - ₹349</p>
-<p>Interior + Exterior - ₹499</p>
-<p>Normal Service - ₹999</p>
-</div>
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">Our Services</div>
+        <h2>Simple service menu with honest pricing</h2>
+        <p>We keep rates affordable and service quality strong, so every customer can clearly see what they are getting before booking.</p>
+      </div>
+    </div>
+  </section>
 
-<div class="card">
-<h2>Contact</h2>
-<p>📞 8581061197 / 7907667483</p>
-<p>🕒 9:00 AM - 6:30 PM</p>
-<a href="tel:8581061197"><button>Call Now</button></a>
-<a href="https://wa.me/918581061197"><button>WhatsApp</button></a>
-</div>
+  <section id="pricing">
+    <div class="container">
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Hatchback Wash</h3>
+          <div class="price">₹199 <small>/ starting</small></div>
+          <p>Budget-friendly wash for small cars with fresh exterior cleaning.</p>
+          <ul class="list">
+            <li>Exterior wash</li>
+            <li>Tyre rinse</li>
+            <li>Body wipe finish</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Sedan Wash</h3>
+          <div class="price">₹249 <small>/ starting</small></div>
+          <p>Ideal for daily-use cars needing clean body finish and tyre cleaning.</p>
+          <ul class="list">
+            <li>Exterior wash</li>
+            <li>Tyre cleaning</li>
+            <li>Quick dry finish</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>SUV Wash</h3>
+          <div class="price">₹299 <small>/ starting</small></div>
+          <p>Full body cleaning package for SUV and bigger vehicles.</p>
+          <ul class="list">
+            <li>Complete outer wash</li>
+            <li>Tyre cleaning</li>
+            <li>Fresh final wipe</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Foam Wash</h3>
+          <div class="price">₹349 <small>/ all cars</small></div>
+          <p>Premium foam-based wash that gives a better finish and shine.</p>
+          <ul class="list">
+            <li>Foam wash</li>
+            <li>Outer shine</li>
+            <li>Tyre polish</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Interior + Exterior</h3>
+          <div class="price">₹499 <small>/ starting</small></div>
+          <p>Inside and outside cleaning for customers wanting a fuller refresh.</p>
+          <ul class="list">
+            <li>Dashboard wipe</li>
+            <li>Vacuum cleaning</li>
+            <li>Full outer wash</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Normal Service</h3>
+          <div class="price">₹999 <small>/ starting</small></div>
+          <p>Basic service support with important checks for regular maintenance.</p>
+          <ul class="list">
+            <li>Oil check</li>
+            <li>Brake check</li>
+            <li>Battery inspection</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="card">
-<h2>Location</h2>
-<iframe src="https://maps.google.com/maps?q=kuju ramgarh&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="200"></iframe>
-</div>
+  <section class="why">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">Why Choose Us</div>
+        <h2>Premium feel without high cost</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="icon">01</div><h3>Low Price</h3><p>Clear local pricing that stays attractive for daily customers.</p></div>
+        <div class="why-card"><div class="icon">02</div><h3>Fast Work</h3><p>Quick washing and regular service support to save customer time.</p></div>
+        <div class="why-card"><div class="icon">03</div><h3>Trusted Handling</h3><p>Careful cleaning and service with focus on customer satisfaction.</p></div>
+        <div class="why-card"><div class="icon">04</div><h3>Easy Booking</h3><p>Call or WhatsApp directly for simple booking and quick response.</p></div>
+      </div>
+    </div>
+  </section>
 
+  <section class="gallery">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">Premium Feel</div>
+        <h2>Professional presentation for your business</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <svg class="gallery-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10233e"/><stop offset="1" stop-color="#1ed0c1"/></linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g1)"/>
+            <circle cx="120" cy="90" r="55" fill="rgba(255,255,255,.10)"/>
+            <circle cx="690" cy="420" r="85" fill="rgba(255,255,255,.09)"/>
+            <path d="M158 298L214 212C229 189 254 174 284 174H474C509 174 541 193 555 225L595 298" stroke="white" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M98 310C98 279 123 254 154 254H621C652 254 677 279 677 310V336C677 367 652 392 621 392H154C123 392 98 367 98 336V310Z" fill="rgba(255,255,255,.12)" stroke="white" stroke-width="14"/>
+            <circle cx="214" cy="392" r="52" fill="white"/>
+            <circle cx="564" cy="392" r="52" fill="white"/>
+            <circle cx="214" cy="392" r="25" fill="#0D2B3C"/>
+            <circle cx="564" cy="392" r="25" fill="#0D2B3C"/>
+          </svg>
+          <div class="overlay"><div><h3>Car washing with premium look</h3><p>Use this site to show your rates and make your workshop look modern and trusted.</p></div></div>
+        </div>
+        <div class="gallery-card small">
+          <svg class="gallery-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1a30"/><stop offset="1" stop-color="#4ab8ff"/></linearGradient></defs>
+            <rect width="500" height="500" fill="url(#g2)"/>
+            <rect x="90" y="110" width="320" height="280" rx="28" fill="rgba(255,255,255,.12)"/>
+            <circle cx="160" cy="180" r="36" fill="rgba(255,255,255,.2)"/>
+            <path d="M130 330C170 260 225 222 300 208C337 202 375 208 408 220" stroke="white" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+          <div class="overlay"><div><h3>Foam wash</h3></div></div>
+        </div>
+        <div class="gallery-card small">
+          <svg class="gallery-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#132543"/><stop offset="1" stop-color="#18d0c3"/></linearGradient></defs>
+            <rect width="500" height="500" fill="url(#g3)"/>
+            <rect x="80" y="100" width="340" height="300" rx="26" fill="rgba(255,255,255,.10)"/>
+            <rect x="120" y="148" width="260" height="22" rx="11" fill="rgba(255,255,255,.25)"/>
+            <rect x="120" y="198" width="200" height="18" rx="9" fill="rgba(255,255,255,.18)"/>
+            <rect x="120" y="238" width="230" height="18" rx="9" fill="rgba(255,255,255,.18)"/>
+            <rect x="120" y="278" width="170" height="18" rx="9" fill="rgba(255,255,255,.18)"/>
+          </svg>
+          <div class="overlay"><div><h3>Service details</h3></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="container booking-wrap">
+      <div class="info-panel" id="contact">
+        <h3>Book your wash or service today</h3>
+        <p>Call us or message on WhatsApp for fast booking. Customers can easily reach us for washing, foam washing, interior cleaning and normal service support.</p>
+        <div class="contact-box">
+          <div class="contact-item"><strong>Phone Numbers</strong><span>8581061197 / 7907667483</span></div>
+          <div class="contact-item"><strong>Address</strong><span>Naya More Road, NH-33 Bypass Road, near Shriram Factory, Kuju, Ramgarh, Jharkhand</span></div>
+          <div class="contact-item"><strong>Timing</strong><span>9:00 AM to 6:30 PM</span></div>
+        </div>
+        <div class="cta" style="margin-top:24px">
+          <a class="btn btn-primary" href="tel:+918581061197">Call Now</a>
+          <a class="btn btn-light" href="https://wa.me/918581061197">WhatsApp</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Quick Booking Form</h3>
+        <form onsubmit="event.preventDefault(); alert('Thank you! Please call or WhatsApp Car Care to confirm your booking.');">
+          <div class="grid">
+            <div class="field"><label>Your Name</label><input type="text" placeholder="Enter your name" required></div>
+            <div class="field"><label>Mobile Number</label><input type="tel" placeholder="Enter mobile number" required></div>
+            <div class="field"><label>Vehicle Type</label>
+              <select required>
+                <option value="">Select vehicle type</option>
+                <option>Hatchback</option>
+                <option>Sedan</option>
+                <option>SUV</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>Select Service</label>
+              <select required>
+                <option value="">Choose a service</option>
+                <option>Hatchback Wash</option>
+                <option>Sedan Wash</option>
+                <option>SUV Wash</option>
+                <option>Foam Wash</option>
+                <option>Interior + Exterior</option>
+                <option>Normal Service</option>
+              </select>
+            </div>
+            <div class="field full"><label>Message</label><textarea placeholder="Write your preferred time or special request"></textarea></div>
+          </div>
+          <button class="btn btn-dark submit" type="submit">Submit Booking Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-sec" id="location">
+    <div class="container">
+      <div class="section-head">
+        <div class="mini">Visit Us</div>
+        <h2>Find Car Care easily</h2>
+        <p>Located at Naya More Road, NH-33 Bypass Road, near Shriram Factory, Kuju, Ramgarh, Jharkhand.</p>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://maps.google.com/maps?q=kuju%20ramgarh&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:12px">
+            <div class="logo">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 38L18 28C19.2 24.8 22.2 22.7 25.7 22.7H38.3C41.8 22.7 44.8 24.8 46 28L50 38" stroke="#06202B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 40.5C10 37.5 12.5 35 15.5 35H48.5C51.5 35 54 37.5 54 40.5V43C54 45.8 51.8 48 49 48H15C12.2 48 10 45.8 10 43V40.5Z" fill="#06202B"/>
+                <circle cx="18.5" cy="47.5" r="5.5" fill="#06202B"/>
+                <circle cx="45.5" cy="47.5" r="5.5" fill="#06202B"/>
+              </svg>
+            </div>
+            <div class="brand-text"><h2>Car Care</h2><p>Premium Washing & Service Center</p></div>
+          </div>
+          <p>Affordable rates, premium presentation, easy booking and local trust — built for customers who want quick, clean and reliable service.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Price List</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#location">Location</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Info</h4>
+          <ul>
+            <li>8581061197</li>
+            <li>7907667483</li>
+            <li>9:00 AM to 6:30 PM</li>
+            <li>Kuju, Ramgarh, Jharkhand</li>
+          </ul>
+        </div>
+      </div>
+      <div class="credit">© Car Care. All rights reserved.</div>
+    </div>
+  </footer>
 </body>
 </html>

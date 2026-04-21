@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Car Care | Premium Washing & Service Center</title>
+  <title>Car Care | Premium Washing, Foam Wash & Service Center</title>
   <meta name="description" content="Car Care - Premium car washing, foam wash and normal service in Kuju, Ramgarh, Jharkhand." />
   <style>
     :root{
@@ -181,7 +181,7 @@
         </div>
         <div class="brand-text">
           <h2>Car Care</h2>
-          <p>Premium Washing & Service Center</p>
+          <p>Premium Washing, Foam Wash & Service Center</p>
         </div>
       </div>
       <div class="nav-links">
@@ -199,10 +199,10 @@
       <div>
         <div class="badge">Premium look • Affordable rates • Trusted local service</div>
         <h1>Make your car shine like new with <span style="background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Car Care</span></h1>
-        <p class="lead">Professional car washing, foam wash and normal service at customer-friendly rates in Naya More Road, NH-33 Bypass Road, near Shriram Factory, Kuju, Ramgarh, Jharkhand.</p>
+        <p class="lead">Professional car washing, foam wash, interior cleaning aur normal service at customer-friendly rates in Naya More Road, NH-33 Bypass Road, near Shriram Factory, Kuju, Ramgarh, Jharkhand.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#pricing">View Price List</a>
-          <a class="btn btn-light" href="https://wa.me/918581061197">WhatsApp Booking</a>
+          <a class="btn btn-light" href="https://wa.me/918581061197?text=Hello%20Car%20Care%2C%20mujhe%20car%20wash%20ya%20service%20book%20karna%20hai.">WhatsApp Booking</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><strong>₹199</strong><span>Basic wash starts from</span></div>
@@ -243,8 +243,8 @@
     <div class="container">
       <div class="section-head">
         <div class="mini">Our Services</div>
-        <h2>Simple service menu with honest pricing</h2>
-        <p>We keep rates affordable and service quality strong, so every customer can clearly see what they are getting before booking.</p>
+        <h2>Affordable price list with premium presentation</h2>
+        <p>Hum affordable rate aur clean service quality ke saath kaam karte hain, taaki customer booking se pehle clearly sab dekh sake.</p>
       </div>
     </div>
   </section>
@@ -320,7 +320,7 @@
     <div class="container">
       <div class="section-head">
         <div class="mini">Why Choose Us</div>
-        <h2>Premium feel without high cost</h2>
+        <h2>Premium feel, local trust and better value</h2>
       </div>
       <div class="why-grid">
         <div class="why-card"><div class="icon">01</div><h3>Low Price</h3><p>Clear local pricing that stays attractive for daily customers.</p></div>
@@ -384,8 +384,8 @@
   <section class="booking" id="booking">
     <div class="container booking-wrap">
       <div class="info-panel" id="contact">
-        <h3>Book your wash or service today</h3>
-        <p>Call us or message on WhatsApp for fast booking. Customers can easily reach us for washing, foam washing, interior cleaning and normal service support.</p>
+        <h3>Book your wash or service today / Aaj hi booking karein</h3>
+        <p>Call ya WhatsApp karke fast booking karein. Customer easily washing, foam wash, interior cleaning aur normal service ke liye contact kar sakte hain.</p>
         <div class="contact-box">
           <div class="contact-item"><strong>Phone Numbers</strong><span>8581061197 / 7907667483</span></div>
           <div class="contact-item"><strong>Address</strong><span>Naya More Road, NH-33 Bypass Road, near Shriram Factory, Kuju, Ramgarh, Jharkhand</span></div>
@@ -393,12 +393,12 @@
         </div>
         <div class="cta" style="margin-top:24px">
           <a class="btn btn-primary" href="tel:+918581061197">Call Now</a>
-          <a class="btn btn-light" href="https://wa.me/918581061197">WhatsApp</a>
+          <a class="btn btn-light" href="https://wa.me/918581061197?text=Hello%20Car%20Care%2C%20mujhe%20car%20wash%20ya%20service%20book%20karna%20hai.">WhatsApp</a>
         </div>
       </div>
       <div class="form-card">
         <h3>Quick Booking Form</h3>
-        <form onsubmit="event.preventDefault(); alert('Thank you! Please call or WhatsApp Car Care to confirm your booking.');">
+        <form id="bookingForm">
           <div class="grid">
             <div class="field"><label>Your Name</label><input type="text" placeholder="Enter your name" required></div>
             <div class="field"><label>Mobile Number</label><input type="tel" placeholder="Enter mobile number" required></div>
@@ -456,7 +456,7 @@
                 <circle cx="45.5" cy="47.5" r="5.5" fill="#06202B"/>
               </svg>
             </div>
-            <div class="brand-text"><h2>Car Care</h2><p>Premium Washing & Service Center</p></div>
+            <div class="brand-text"><h2>Car Care</h2><p>Premium Washing, Foam Wash & Service Center</p></div>
           </div>
           <p>Affordable rates, premium presentation, easy booking and local trust — built for customers who want quick, clean and reliable service.</p>
         </div>
@@ -479,8 +479,22 @@
           </ul>
         </div>
       </div>
-      <div class="credit">© Car Care. All rights reserved.</div>
+      <div class="credit">© Car Care, Kuju Ramgarh. All rights reserved.</div>
     </div>
   </footer>
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = this.querySelector('input[type="text"]').value.trim();
+      const mobile = this.querySelector('input[type="tel"]').value.trim();
+      const selects = this.querySelectorAll('select');
+      const vehicle = selects[0].value;
+      const service = selects[1].value;
+      const message = this.querySelector('textarea').value.trim();
+
+      const text = `Hello Car Care,%0A%0AMujhe booking karni hai.%0A%0AName: ${encodeURIComponent(name)}%0AMobile: ${encodeURIComponent(mobile)}%0AVehicle Type: ${encodeURIComponent(vehicle)}%0AService: ${encodeURIComponent(service)}%0AMessage: ${encodeURIComponent(message || 'N/A')}`;
+      window.open(`https://wa.me/918581061197?text=${text}`, '_blank');
+    });
+  </script>
 </body>
 </html>
